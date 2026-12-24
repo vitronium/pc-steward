@@ -29,21 +29,21 @@ windows, windows-11, windows-10, pc-optimizer, system-optimization, driver-manag
 - Vector source is maintained at `assets/brand/github-banner.svg`.
 
 ### 1.4 Documentation / Website SEO & OpenGraph Metadata Template
-For a future GitHub Pages documentation site (`<owner>.github.io/pc-steward` or custom domain — replace placeholders before deploying):
+For a future GitHub Pages documentation site (`vitronium.github.io/pc-steward` or custom domain — replace placeholders before deploying):
 
 ```html
 <title>PC Steward — Open-Source Windows 11 &amp; 10 Maintenance Utility</title>
 <meta name="description" content="Local-only, MIT-licensed Windows 11 and Windows 10 maintenance utility built with WinUI 3. Standard-user read-only hardware and battery diagnostics, verified Windows Update and OEM driver checks, atomic undo journal, and Narrator/High Contrast accessibility.">
 <meta name="keywords" content="Windows 11 maintenance, Windows 10 maintenance, open source PC utility, verified Windows drivers, laptop battery health, reversible Windows settings, WinUI 3 accessibility, local-only Windows tool">
-<link rel="canonical" href="https://github.com/<owner>/pc-steward">
+<link rel="canonical" href="https://github.com/vitronium/pc-steward">
 
 <!-- OpenGraph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PC Steward">
 <meta property="og:title" content="PC Steward — Transparent, Reversible Windows Maintenance">
 <meta property="og:description" content="Standard-user read-only diagnostics, verified OEM &amp; Windows Update driver checks, atomic rollback journal, and native WinUI 3 accessibility. Zero telemetry, MIT-licensed.">
-<meta property="og:url" content="https://github.com/<owner>/pc-steward">
-<meta property="og:image" content="https://raw.githubusercontent.com/<owner>/pc-steward/main/assets/brand/github-banner.png">
+<meta property="og:url" content="https://github.com/vitronium/pc-steward">
+<meta property="og:image" content="https://raw.githubusercontent.com/vitronium/pc-steward/main/assets/brand/github-banner.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="PC Steward emblem and architectural overview highlighting standard-user scans, verified OEM and Windows Update drivers, restore point undo journal, and WinUI 3 WCAG AA accessibility.">
@@ -52,7 +52,7 @@ For a future GitHub Pages documentation site (`<owner>.github.io/pc-steward` or 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PC Steward — Open-Source Windows 11 &amp; 10 Maintenance Utility">
 <meta name="twitter:description" content="Local-only Windows maintenance for everyday laptops, verified driver stewardship, reversible changes, and Narrator/High Contrast accessibility.">
-<meta name="twitter:image" content="https://raw.githubusercontent.com/<owner>/pc-steward/main/assets/brand/github-banner.png">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/vitronium/pc-steward/main/assets/brand/github-banner.png">
 <meta name="twitter:image:alt" content="PC Steward GitHub banner with chamfered slate-blue shield emblem and technical guarantees.">
 ```
 
@@ -117,7 +117,7 @@ Every draft below respects the norms and self-promotion rules of its target comm
 Show HN: PC Steward – Local-only Windows 11/10 maintenance, drivers, and a11y
 ```
 
-**Link**: `https://github.com/<owner>/pc-steward`
+**Link**: `https://github.com/vitronium/pc-steward`
 
 **Author First Comment (immediately after posting)**:
 ```text
@@ -164,7 +164,7 @@ There are already solid open-source Windows utilities out there—like Argus for
 - **Hard security guardrails**: Cannot disable or weaken Windows Defender, Firewall, SmartScreen, or Windows Update. Zero telemetry.
 - **Accessibility-first WinUI 3**: Built to work properly with keyboard-only navigation, Windows Narrator, Windows High Contrast themes, Reduced Motion, and 150%–225% display scaling.
 
-GitHub repo & release checksums: `https://github.com/<owner>/pc-steward`
+GitHub repo & release checksums: `https://github.com/vitronium/pc-steward`
 
 Happy to answer questions about how any check works under the hood, and feedback on OEM driver coverage or WinUI 3 accessibility quirks is especially welcome.
 ```
@@ -183,7 +183,7 @@ PC Steward (MIT) — Local-only Windows 11/10 maintenance utility in C#/WinUI 3 
 ```markdown
 I just tagged **v1.0.0** of **PC Steward**, an MIT-licensed desktop utility for Windows 11 and Windows 10 22H2 written in C# (.NET 8) and WinUI 3 (`WindowsAppSDK 1.6`).
 
-Repository: `https://github.com/<owner>/pc-steward`
+Repository: `https://github.com/vitronium/pc-steward`
 
 ### Design Goals & Honest Scope
 A lot of great open-source Windows tools already cover pieces of this—Argus for process monitoring, FrameProof and PulseOptimizer for source-cited gaming tweaks, optimizerDuck and Tunero for broader reversible tweaking. PC Steward builds on that same transparent, zero-telemetry philosophy while targeting four gaps I wanted solved together:
@@ -221,7 +221,7 @@ I'd value critical review from sysadmins on the security model and edge cases:
 - **Rollback**: Atomic local JSON transaction journal + System Restore Point prior to system writes.
 - **Zero telemetry / no serial collection**: Local Network Audit log records any user-initiated driver lookup endpoint.
 
-Repo: `https://github.com/<owner>/pc-steward`
+Repo: `https://github.com/vitronium/pc-steward`
 
 What edge cases around Intune/GPO-managed endpoints, Windows Update deferral policies, or enterprise driver restrictions would you want handled more explicitly?
 ```
@@ -248,7 +248,7 @@ Most Windows maintenance and driver tools either rely on custom-drawn UI toolkit
 - Full keyboard navigation with visible 2px focus rings, Reduced Motion support, and layout testing up to 225% DPI scaling.
 - Dedicated **Accessibility Issue** template on GitHub treated at the same priority as security bugs.
 
-Repository: `https://github.com/<owner>/pc-steward`
+Repository: `https://github.com/vitronium/pc-steward`
 
 If anyone here uses **Windows Narrator**, **NVDA**, **JAWS**, **Windows High Contrast**, or high zoom/DPI scaling on Windows 10/11 and has a few minutes to try the read-only scan mode (no admin privileges required), I would really appreciate honest feedback on anything that reads awkwardly, loses keyboard focus, or feels cluttered.
 ```
@@ -268,7 +268,7 @@ Built for everyday laptops rather than gaming benchmarks or debloating:
 - Native WinUI 3 Narrator, keyboard, and High Contrast support
 - Zero telemetry, no Ring-0 drivers
 
-Repo: https://github.com/<owner>/pc-steward
+Repo: https://github.com/vitronium/pc-steward
 #Windows11 #OpenSource #Accessibility #WinUI3
 ```
 
@@ -278,7 +278,7 @@ PC Steward v1.0.0 (MIT) is out: a local-only Windows 11/10 maintenance utility b
 
 Standard-user read-only scans, verified WU/OEM driver checks with pnputil backups, atomic undo journal, and Narrator/High Contrast support. Zero telemetry.
 
-https://github.com/<owner>/pc-steward
+https://github.com/vitronium/pc-steward
 ```
 
 **Image Alt Text (required whenever attaching `github-banner.png`)**:

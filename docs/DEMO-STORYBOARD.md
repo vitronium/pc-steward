@@ -78,7 +78,7 @@ This storyboard is designed for a **real, unscripted-data screen capture** on an
   - Return briefly to clean standard theme or end slate (`github-banner.png` layout) displaying:
     - PC Steward emblem & wordmark
     - `MIT License · Windows 11 & Windows 10 22H2 (x64)`
-    - `github.com/<owner>/pc-steward` *(replace `<owner>` before export)*
+    - `github.com/vitronium/pc-steward`
 - **Narration Script**:
   > "PC Steward is MIT-licensed, local-only, and built to be audited. Check the repository for source code, security guarantees, and release checksums."
 

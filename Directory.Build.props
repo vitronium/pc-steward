@@ -11,7 +11,7 @@
     <Product>PC Steward</Product>
     <Company>PC Steward Contributors</Company>
     <Copyright>Copyright (c) 2026 PC Steward Contributors (MIT License)</Copyright>
-    <RepositoryUrl>https://github.com/pc-steward/pc-steward</RepositoryUrl>
+    <RepositoryUrl>https://github.com/vitronium/pc-steward</RepositoryUrl>
     <Deterministic>true</Deterministic>
   </PropertyGroup>
 </Project>

@@ -81,14 +81,22 @@ All screenshots below were captured directly from the compiled native WinUI 3 `P
 
 ## Installation & Build Instructions
 
-### Prerequisites
+### Download Prebuilt Portable Release (Windows 11 / 10 x64)
+1. Download `PC-Steward-v1.0.0-win-x64.zip` and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/vitronium/pc-steward/releases/latest).
+2. Verify the archive checksum in PowerShell:
+   ```powershell
+   Get-FileHash .\PC-Steward-v1.0.0-win-x64.zip -Algorithm SHA256
+   ```
+3. Extract the archive and run `PcSteward.exe` as a standard user (no installer or UAC elevation required to inspect hardware, drivers, startup items, storage, or battery health).
+
+### Prerequisites (Building from Source)
 - Windows 11 or Windows 10 (Build 19045+ recommended), 64-bit (`x64`)
 - [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) (`8.0.4xx` or newer) — Visual Studio is optional; CLI builds work standalone via NuGet (`Microsoft.WindowsAppSDK` + `Microsoft.Windows.SDK.BuildTools`).
 
 ### Build from Source
 
 ```powershell
-git clone https://github.com/pc-steward/pc-steward.git
+git clone https://github.com/vitronium/pc-steward.git
 cd pc-steward
 
 # Restore dependencies
