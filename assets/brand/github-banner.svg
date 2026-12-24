@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="pc-steward-banner-title pc-steward-banner-desc">
+  <title id="pc-steward-banner-title">PC Steward GitHub Repository Banner</title>
+  <desc id="pc-steward-banner-desc">PC Steward: Open-source, privacy-preserving, accessible Windows 11 and Windows 10 maintenance, driver stewardship, and reversible optimization utility.</desc>
+  <defs>
+    <pattern id="swiss-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#263447" stroke-width="1" stroke-opacity="0.32"/>
+    </pattern>
+  </defs>
+
+  <!-- Base Deep Slate architectural canvas -->
+  <rect x="0" y="0" width="1280" height="640" fill="#121821"/>
+  <!-- Subtle Swiss blueprint coordinate grid -->
+  <rect x="32" y="32" width="1216" height="576" fill="url(#swiss-grid)"/>
+  <!-- Outer technical border frame -->
+  <rect x="32" y="32" width="1216" height="576" fill="none" stroke="#263447" stroke-width="1.5"/>
+  <!-- Top architectural accent bar (disciplined slate-blue & verified teal-slate) -->
+  <rect x="32" y="32" width="1216" height="4" fill="#1D5B9E"/>
+  <rect x="32" y="32" width="192" height="4" fill="#2FA896"/>
+
+  <!-- Left column: Logo lockup, factual value statement, and capability chips -->
+  <!-- Emblem scaled 0.5625x (144x144 box at x=76, y=82) -->
+  <g transform="translate(76 82) scale(0.5625)">
+    <path d="M 64 16 L 192 16 L 224 48 L 224 176 L 128 240 L 32 176 L 32 48 Z" fill="#1D5B9E"/>
+    <path d="M 64 16 L 192 16 L 224 48 L 200 58 L 182 40 L 74 40 L 56 58 L 32 48 Z" fill="#2B6FB8"/>
+    <path d="M 74 40 L 182 40 L 200 58 L 200 163 L 128 211 L 56 163 L 56 58 Z" fill="#1A2332"/>
+    <path d="M 88 68 L 176 68 L 176 88 L 100 88 L 100 128 L 80 128 L 80 76 Z" fill="#F8FAFC"/>
+    <path d="M 156 104 L 176 104 L 176 156 L 168 164 L 80 164 L 80 144 L 156 144 Z" fill="#C8D9EC"/>
+    <rect x="112" y="100" width="32" height="32" fill="#2FA896"/>
+  </g>
+
+  <!-- Eyebrow monospace classification -->
+  <text x="236" y="122" font-family="'Consolas', 'Cascadia Mono', monospace" font-size="14" font-weight="700" letter-spacing="2.2" fill="#5CA0E0">OPEN-SOURCE WINDOWS 11 &amp; 10 UTILITY</text>
+  <!-- Primary wordmark -->
+  <text x="234" y="186" font-family="'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', -apple-system, sans-serif" font-size="66" font-weight="600" letter-spacing="-1.2" fill="#F8FAFC">PC Steward</text>
+  <!-- Subtitle divider rule -->
+  <line x1="88" y1="252" x2="776" y2="252" stroke="#263447" stroke-width="1"/>
+
+  <!-- Grounded value statement (zero hype, clear focus) -->
+  <text x="88" y="302" font-family="'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', -apple-system, sans-serif" font-size="25" font-weight="400" fill="#E2EAF3">Reversible Windows maintenance built for everyday</text>
+  <text x="88" y="338" font-family="'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', -apple-system, sans-serif" font-size="25" font-weight="400" fill="#E2EAF3">laptops, verified drivers, and assistive accessibility.</text>
+
+  <text x="88" y="388" font-family="'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', -apple-system, sans-serif" font-size="17" font-weight="400" fill="#98A8BC">Standard-user read-only diagnostics. No telemetry, no Ring-0 drivers,</text>
+  <text x="88" y="414" font-family="'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', -apple-system, sans-serif" font-size="17" font-weight="400" fill="#98A8BC">and no weakening of Defender, Firewall, SmartScreen, or Windows Update.</text>
+
+  <!-- Factual capability chips (2 rows x 2 columns) -->
+  <!-- Row 1 -->
+  <rect x="88" y="456" width="252" height="38" rx="4" fill="#182230" stroke="#2D3E54" stroke-width="1.2"/>
+  <circle cx="108" cy="475" r="4.5" fill="#2FA896"/>
+  <text x="122" y="480" font-family="'Segoe UI Variable Text', 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#DCE6F2">Local-Only · Zero Telemetry</text>
+
+  <rect x="356" y="456" width="292" height="38" rx="4" fill="#182230" stroke="#2D3E54" stroke-width="1.2"/>
+  <circle cx="376" cy="475" r="4.5" fill="#5CA0E0"/>
+  <text x="390" y="480" font-family="'Segoe UI Variable Text', 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#DCE6F2">Atomic Journal &amp; One-Click Undo</text>
+
+  <!-- Row 2 -->
+  <rect x="88" y="508" width="252" height="38" rx="4" fill="#182230" stroke="#2D3E54" stroke-width="1.2"/>
+  <circle cx="108" cy="527" r="4.5" fill="#2FA896"/>
+  <text x="122" y="532" font-family="'Segoe UI Variable Text', 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#DCE6F2">Verified OEM &amp; WU Drivers</text>
+
+  <rect x="356" y="508" width="292" height="38" rx="4" fill="#182230" stroke="#2D3E54" stroke-width="1.2"/>
+  <circle cx="376" cy="527" r="4.5" fill="#5CA0E0"/>
+  <text x="390" y="532" font-family="'Segoe UI Variable Text', 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#DCE6F2">WinUI 3 · Narrator &amp; WCAG AA</text>
+
+  <!-- Right column: Architectural Stewardship Specification Card -->
+  <rect x="824" y="88" width="380" height="458" rx="6" fill="#17202C" stroke="#2B3D54" stroke-width="1.5"/>
+  <!-- Card header -->
+  <path d="M 824 94 Q 824 88 830 88 L 1198 88 Q 1204 88 1204 94 L 1204 136 L 824 136 Z" fill="#1C2736"/>
+  <line x1="824" y1="136" x2="1204" y2="136" stroke="#2B3D54" stroke-width="1"/>
+  <text x="848" y="118" font-family="'Consolas', 'Cascadia Mono', monospace" font-size="13" font-weight="700" letter-spacing="1.4" fill="#C8D9EC">STEWARDSHIP GUARANTEES</text>
+  <rect x="1118" y="101" width="66" height="22" rx="3" fill="#143632" stroke="#2FA896" stroke-width="1"/>
+  <text x="1151" y="116" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" font-weight="700" fill="#58D1BE">LOCAL</text>
+
+  <!-- Row 1: Least Privilege -->
+  <circle cx="858" cy="178" r="11" fill="none" stroke="#2FA896" stroke-width="1.75"/>
+  <path d="M 853.5 178 L 856.8 181.3 L 863 175" fill="none" stroke="#2FA896" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="884" y="174" font-family="'Segoe UI Variable Text', 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#F8FAFC">Standard-User Scan Default</text>
+  <text x="884" y="194" font-family="'Segoe UI Variable Text', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#98A8BC">UAC requested only on confirmed apply</text>
+  <line x1="848" y1="216" x2="1180" y2="216" stroke="#253447" stroke-width="1"/>
+
+  <!-- Row 2: Driver Provenance -->
+  <circle cx="858" cy="254" r="11" fill="none" stroke="#2FA896" stroke-width="1.75"/>
+  <path d="M 853.5 254 L 856.8 257.3 L 863 251" fill="none" stroke="#2FA896" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="884" y="250" font-family="'Segoe UI Variable Text', 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#F8FAFC">Verified Driver Provenance</text>
+  <text x="884" y="270" font-family="'Segoe UI Variable Text', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#98A8BC">WU + 10 OEM portals · pnputil backup</text>
+  <line x1="848" y1="292" x2="1180" y2="292" stroke="#253447" stroke-width="1"/>
+
+  <!-- Row 3: Reversible Journal -->
+  <path d="M 850 326 A 9.5 9.5 0 1 1 851.5 335" fill="none" stroke="#5CA0E0" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M 848 320.5 L 850 326.5 L 856 324.5" fill="none" stroke="#5CA0E0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="858" cy="330" r="2.2" fill="#5CA0E0"/>
+  <text x="884" y="326" font-family="'Segoe UI Variable Text', 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#F8FAFC">Restore Point &amp; Undo Journal</text>
+  <text x="884" y="346" font-family="'Segoe UI Variable Text', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#98A8BC">Exact prior-value snapshots before writes</text>
+  <line x1="848" y1="368" x2="1180" y2="368" stroke="#253447" stroke-width="1"/>
+
+  <!-- Row 4: Laptop & Accessibility -->
+  <path d="M 858 395 L 868 401 L 868 411 L 858 417 L 848 411 L 848 401 Z" fill="none" stroke="#5CA0E0" stroke-width="1.75" stroke-linejoin="round"/>
+  <rect x="855" y="403" width="6" height="5.5" rx="1" fill="#5CA0E0"/>
+  <text x="884" y="402" font-family="'Segoe UI Variable Text', 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#F8FAFC">Laptop Battery &amp; Accessibility</text>
+  <text x="884" y="422" font-family="'Segoe UI Variable Text', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#98A8BC">AC/DC wear diagnostics · High Contrast</text>
+  <line x1="848" y1="448" x2="1180" y2="448" stroke="#253447" stroke-width="1"/>
+
+  <!-- Technical specification footer inside card (strict two-column Swiss grid) -->
+  <text x="848" y="482" font-family="'Consolas', 'Cascadia Mono', monospace" font-size="12" font-weight="700" fill="#7D8FA4">STACK</text>
+  <text x="920" y="482" font-family="'Consolas', 'Cascadia Mono', monospace" font-size="12.5" fill="#DCE6F2">C# · .NET 8 · WinUI 3 (AppSDK 1.6)</text>
+
+  <text x="848" y="506" font-family="'Consolas', 'Cascadia Mono', monospace" font-size="12" font-weight="700" fill="#7D8FA4">TARGET</text>
+  <text x="920" y="506" font-family="'Consolas', 'Cascadia Mono', monospace" font-size="12.5" fill="#DCE6F2">Windows 11 · Windows 10 22H2 (x64)</text>
+
+  <text x="848" y="530" font-family="'Consolas', 'Cascadia Mono', monospace" font-size="12" font-weight="700" fill="#7D8FA4">LICENSE</text>
+  <text x="920" y="530" font-family="'Consolas', 'Cascadia Mono', monospace" font-size="12.5" font-weight="700" fill="#58D1BE">MIT Open Source</text>
+</svg>

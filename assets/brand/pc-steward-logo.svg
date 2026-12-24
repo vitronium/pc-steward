@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="pc-steward-logo-title pc-steward-logo-desc">
+  <title id="pc-steward-logo-title">PC Steward Logo</title>
+  <desc id="pc-steward-logo-desc">Chamfered slate-blue hardware chassis shield enclosing two interlocking stewardship brackets framed around a central verified teal-slate keystone.</desc>
+  <!-- Outer chamfered chassis-shield (64x64 Swiss grid scaled x4; exact 24px uniform wall thickness) -->
+  <path d="M 64 16 L 192 16 L 224 48 L 224 176 L 128 240 L 32 176 L 32 48 Z" fill="#1D5B9E"/>
+  <!-- Upper flat architectural bezel facet for legibility across light and dark Windows surfaces -->
+  <path d="M 64 16 L 192 16 L 224 48 L 200 58 L 182 40 L 74 40 L 56 58 L 32 48 Z" fill="#2B6FB8"/>
+  <!-- Recessed deep-slate chassis bay -->
+  <path d="M 74 40 L 182 40 L 200 58 L 200 163 L 128 211 L 56 163 L 56 58 Z" fill="#1A2332"/>
+  <!-- Upper interlocking stewardship bracket (chamfered top-left outer corner) -->
+  <path d="M 88 68 L 176 68 L 176 88 L 100 88 L 100 128 L 80 128 L 80 76 Z" fill="#F8FAFC"/>
+  <!-- Lower interlocking stewardship bracket (180-degree rotational mirror, chamfered bottom-right) -->
+  <path d="M 156 104 L 176 104 L 176 156 L 168 164 L 80 164 L 80 144 L 156 144 Z" fill="#C8D9EC"/>
+  <!-- Central verified keystone square (exact 12px uniform air gap on all four sides) -->
+  <rect x="112" y="100" width="32" height="32" fill="#2FA896"/>
+</svg>

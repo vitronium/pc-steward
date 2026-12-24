@@ -1,0 +1,33 @@
+## .NET / Visual Studio / WinUI 3
+bin/
+obj/
+out/
+AppPackages/
+BundleArtifacts/
+TestResults/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.vscode/
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+## Local machine state & transaction journals (never commit user data)
+*.journal.json
+*.snapshot.json
+driver-backups/
+
+## OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+## Python helper artifacts
+__pycache__/
+*.pyc
+.venv/

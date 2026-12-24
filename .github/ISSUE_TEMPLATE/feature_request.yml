@@ -1,0 +1,37 @@
+name: Feature or Optimization Proposal
+description: Propose a new maintenance capability or evidence-backed optimization for PC Steward.
+title: "[Proposal]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        PC Steward rejects placebo registry tweaks, fake RAM cleaners, and anything that disables Windows Defender, Firewall, SmartScreen, or Windows Update. Every optimization must be documented, measurable, and fully reversible.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What real maintenance or performance problem does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: mechanism
+    attributes:
+      label: Exact Windows mechanism and official documentation
+      description: Cite the exact registry key, API, power setting, or Windows feature, plus Microsoft documentation links.
+    validations:
+      required: true
+  - type: textarea
+    id: reversal
+    attributes:
+      label: Reversal and rollback plan
+      description: How is the original state captured and restored exactly?
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks, hardware constraints, and OS differences
+      description: Note Windows 11 vs. Windows 10 behavior and laptop vs. desktop impacts.
+    validations:
+      required: true

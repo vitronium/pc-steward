@@ -1,0 +1,77 @@
+<UserControl
+    x:Class="PcSteward.App.Controls.RiskBadge"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Border
+        x:Name="RiskBorder"
+        Background="{ThemeResource PcStatusVerifiedBgBrush}"
+        BorderBrush="{ThemeResource PcStatusVerifiedBorderBrush}"
+        BorderThickness="{ThemeResource PcBadgeBorderThickness}"
+        CornerRadius="{StaticResource PcBadgeCornerRadius}"
+        Padding="8,3,9,3"
+        VerticalAlignment="Center"
+        HorizontalAlignment="Left"
+        AutomationProperties.Name="{x:Bind ComputedAccessibleName, Mode=OneWay}">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="RiskStates">
+                <VisualState x:Name="LowRisk">
+                    <VisualState.Setters>
+                        <Setter Target="RiskBorder.Background" Value="{ThemeResource PcStatusVerifiedBgBrush}" />
+                        <Setter Target="RiskBorder.BorderBrush" Value="{ThemeResource PcStatusVerifiedBorderBrush}" />
+                        <Setter Target="RiskIcon.Foreground" Value="{ThemeResource PcStatusVerifiedFgBrush}" />
+                        <Setter Target="RiskLabel.Foreground" Value="{ThemeResource PcStatusVerifiedFgBrush}" />
+                        <Setter Target="RiskIcon.Glyph" Value="&#xE930;" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="MediumRisk">
+                    <VisualState.Setters>
+                        <Setter Target="RiskBorder.Background" Value="{ThemeResource PcStatusCautionBgBrush}" />
+                        <Setter Target="RiskBorder.BorderBrush" Value="{ThemeResource PcStatusCautionBorderBrush}" />
+                        <Setter Target="RiskIcon.Foreground" Value="{ThemeResource PcStatusCautionFgBrush}" />
+                        <Setter Target="RiskLabel.Foreground" Value="{ThemeResource PcStatusCautionFgBrush}" />
+                        <Setter Target="RiskIcon.Glyph" Value="&#xE7BA;" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="FirmwareExcluded">
+                    <VisualState.Setters>
+                        <Setter Target="RiskBorder.Background" Value="{ThemeResource PcStatusBlockedBgBrush}" />
+                        <Setter Target="RiskBorder.BorderBrush" Value="{ThemeResource PcStatusBlockedBorderBrush}" />
+                        <Setter Target="RiskIcon.Foreground" Value="{ThemeResource PcStatusBlockedFgBrush}" />
+                        <Setter Target="RiskLabel.Foreground" Value="{ThemeResource PcStatusBlockedFgBrush}" />
+                        <Setter Target="RiskIcon.Glyph" Value="&#xE72E;" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="AdminRequired">
+                    <VisualState.Setters>
+                        <Setter Target="RiskBorder.Background" Value="{ThemeResource PcStatusNeutralBgBrush}" />
+                        <Setter Target="RiskBorder.BorderBrush" Value="{ThemeResource PcBorderStrongBrush}" />
+                        <Setter Target="RiskIcon.Foreground" Value="{ThemeResource PcAccentPrimaryBrush}" />
+                        <Setter Target="RiskLabel.Foreground" Value="{ThemeResource PcTextPrimaryBrush}" />
+                        <Setter Target="RiskIcon.Glyph" Value="&#xE83D;" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <FontIcon
+                x:Name="RiskIcon"
+                FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                Glyph="&#xE930;"
+                FontSize="12"
+                Foreground="{ThemeResource PcStatusVerifiedFgBrush}"
+                VerticalAlignment="Center"
+                AutomationProperties.AccessibilityView="Raw" />
+            <TextBlock
+                x:Name="RiskLabel"
+                Text="{x:Bind DisplayText, Mode=OneWay}"
+                FontSize="12"
+                FontWeight="SemiBold"
+                Foreground="{ThemeResource PcStatusVerifiedFgBrush}"
+                VerticalAlignment="Center"
+                TextWrapping="NoWrap"
+                AutomationProperties.AccessibilityView="Raw" />
+        </StackPanel>
+    </Border>
+</UserControl>

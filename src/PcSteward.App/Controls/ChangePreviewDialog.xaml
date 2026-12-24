@@ -1,0 +1,140 @@
+<ContentDialog
+    x:Class="PcSteward.App.Controls.ChangePreviewDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:PcSteward.App.Controls"
+    xmlns:models="using:PcSteward.Core.Models"
+    CloseButtonText="Cancel"
+    DefaultButton="Close"
+    CornerRadius="6">
+
+    <ScrollViewer
+        MaxHeight="480"
+        MinWidth="460"
+        VerticalScrollBarVisibility="Auto"
+        HorizontalScrollBarVisibility="Disabled"
+        Padding="0,0,8,0">
+        <StackPanel Spacing="14">
+            <!-- Summary + Risk & Permission Badges -->
+            <TextBlock
+                Text="{x:Bind Request.Summary}"
+                Style="{StaticResource PcBodyTextStyle}" />
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <controls:RiskBadge Kind="{x:Bind Request.RiskKind}" />
+                <controls:RiskBadge
+                    Kind="AdminRequired"
+                    Visibility="{x:Bind ElevationBadgeVisibility}" />
+                <controls:StatusBadge
+                    Text="{x:Bind ReversibilityBadgeText}"
+                    Variant="{x:Bind ReversibilityBadgeVariant}"
+                    AccessiblePrefix="Reversibility" />
+            </StackPanel>
+
+            <!-- Reversible vs Non-Reversible Disclosure -->
+            <InfoBar
+                IsOpen="True"
+                IsClosable="False"
+                Severity="{x:Bind ReversibilitySeverity}"
+                Title="{x:Bind ReversibilityBannerTitle}"
+                Message="{x:Bind Request.ReversalExplanation}" />
+
+            <!-- Elevation Required Notice -->
+            <InfoBar
+                IsOpen="{x:Bind ShowElevationWarning}"
+                IsClosable="False"
+                Severity="Warning"
+                Title="Administrator permission required"
+                Message="This change modifies machine-wide Windows settings. Because PC Steward is currently in Standard User mode, relaunch as Administrator if you wish to apply it." />
+
+            <!-- Additional Disclosure (e.g., Authenticode Signature / Safety Policy) -->
+            <Border
+                Style="{StaticResource PcInsetPanelStyle}"
+                Visibility="{x:Bind AdditionalDisclosureVisibility}">
+                <StackPanel Spacing="4">
+                    <TextBlock
+                        Text="Verification &amp; Policy Details"
+                        Style="{StaticResource PcCaptionTextStyle}"
+                        FontWeight="SemiBold"
+                        AutomationProperties.HeadingLevel="Level3" />
+                    <TextBlock
+                        Text="{x:Bind Request.AdditionalDisclosure}"
+                        Style="{StaticResource PcMonospaceTextStyle}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Exact Settings / Keys / Paths Preview -->
+            <StackPanel Spacing="8" Visibility="{x:Bind HasChangesVisibility}">
+                <TextBlock
+                    Text="Exact Settings, Keys, or Paths Affected"
+                    Style="{StaticResource PcCardTitleTextStyle}"
+                    AutomationProperties.HeadingLevel="Level3" />
+
+                <ItemsRepeater ItemsSource="{x:Bind Request.Changes}">
+                    <ItemsRepeater.Layout>
+                        <StackLayout Spacing="8" />
+                    </ItemsRepeater.Layout>
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="models:SettingChangePreview">
+                            <Border Style="{StaticResource PcInsetPanelStyle}">
+                                <StackPanel Spacing="4">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock
+                                            Text="{x:Bind TargetKind}"
+                                            Style="{StaticResource PcCaptionTextStyle}"
+                                            FontWeight="SemiBold"
+                                            Foreground="{ThemeResource PcAccentPrimaryBrush}" />
+                                        <TextBlock
+                                            Text="{x:Bind KeyOrSetting}"
+                                            Style="{StaticResource PcMonospaceTextStyle}"
+                                            FontWeight="SemiBold" />
+                                    </StackPanel>
+                                    <TextBlock
+                                        Text="{x:Bind Location}"
+                                        Style="{StaticResource PcMonospaceTextStyle}"
+                                        Foreground="{ThemeResource PcTextSecondaryBrush}" />
+                                    <Grid ColumnSpacing="12" Margin="0,4,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Spacing="2">
+                                            <TextBlock Text="Current" Style="{StaticResource PcCaptionTextStyle}" />
+                                            <TextBlock Text="{x:Bind CurrentValue}" Style="{StaticResource PcMonospaceTextStyle}" />
+                                        </StackPanel>
+                                        <FontIcon
+                                            Grid.Column="1"
+                                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                            Glyph="&#xE72A;"
+                                            FontSize="12"
+                                            Foreground="{ThemeResource PcTextSecondaryBrush}"
+                                            VerticalAlignment="Bottom"
+                                            Margin="0,0,0,4"
+                                            AutomationProperties.AccessibilityView="Raw" />
+                                        <StackPanel Grid.Column="2" Spacing="2">
+                                            <TextBlock Text="Proposed" Style="{StaticResource PcCaptionTextStyle}" />
+                                            <TextBlock
+                                                Text="{x:Bind ProposedValue}"
+                                                Style="{StaticResource PcMonospaceTextStyle}"
+                                                FontWeight="SemiBold" />
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+            </StackPanel>
+
+            <!-- Optional System Restore Point CheckBox (Administrator actions) -->
+            <CheckBox
+                x:Name="RestorePointCheckBox"
+                Content="Create a Windows System Restore Point before applying (when running as Administrator)"
+                IsChecked="{x:Bind CreateRestorePointNullable, Mode=TwoWay}"
+                Visibility="{x:Bind RestorePointOptionVisibility}"
+                MinHeight="36"
+                UseSystemFocusVisuals="True" />
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

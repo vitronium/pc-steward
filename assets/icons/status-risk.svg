@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Risk">
+  <!-- Silhouette: 45-Degree Diamond + Exclamation -->
+  <path d="M 12 2.75 L 21.25 12 L 12 21.25 L 2.75 12 Z"/>
+  <path d="M 12 8 V 12.75"/>
+  <circle cx="12" cy="15.9" r="1.0" fill="currentColor" stroke="none"/>
+</svg>

@@ -1,0 +1,308 @@
+<Page
+    x:Class="PcSteward.App.Views.PerformancePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:PcSteward.App.Controls"
+    xmlns:models="using:PcSteward.Core.Models"
+    xmlns:vm="using:PcSteward.App.ViewModels"
+    Background="{ThemeResource PcCanvasBackgroundBrush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Padding="{StaticResource PcPagePadding}" Spacing="22" MaxWidth="1160" HorizontalAlignment="Stretch">
+            <controls:PageHeader
+                Title="Performance &amp; Vetted Optimizations"
+                Subtitle="Documented Windows settings with exact change previews, rollback snapshots, and real before-and-after measurements." />
+
+            <!-- Quick GPU / Display & Thermal Summary -->
+            <Border Style="{StaticResource PcSectionCardStyle}">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Live Display &amp; Thermal Quick Check" Style="{StaticResource PcSectionHeadingTextStyle}" AutomationProperties.HeadingLevel="Level2" />
+                    <controls:KeyValueSpecRow
+                        Label="Display Refresh Rate"
+                        Value="{x:Bind ViewModel.DisplayDiagnosticSummary, Mode=OneWay}"
+                        BadgeText="Display Check"
+                        BadgeVariant="{x:Bind ViewModel.DisplayDiagnosticVariant, Mode=OneWay}"
+                        ShowBadge="True" />
+                    <controls:KeyValueSpecRow
+                        Label="CPU Frequency &amp; Thermals"
+                        Value="{x:Bind ViewModel.ThermalDiagnosticSummary, Mode=OneWay}"
+                        BadgeText="Standard API"
+                        BadgeVariant="{x:Bind ViewModel.ThermalDiagnosticVariant, Mode=OneWay}"
+                        ShowBadge="True"
+                        ShowDivider="False" />
+                </StackPanel>
+            </Border>
+
+            <!-- Section 1: Vetted Windows Optimizations -->
+            <StackPanel Spacing="12">
+                <TextBlock Text="Vetted Windows Optimizations" Style="{StaticResource PcSectionHeadingTextStyle}" AutomationProperties.HeadingLevel="Level2" />
+                <TextBlock
+                    Text="Zero placebo tweaks, zero RAM cleaners, zero Defender/Update tampering. Every setting displays exact registry values before applying and records a reversible snapshot in Optimization History."
+                    Style="{StaticResource PcBodySecondaryTextStyle}" />
+
+                <ItemsRepeater ItemsSource="{x:Bind ViewModel.Optimizations}">
+                    <ItemsRepeater.Layout>
+                        <StackLayout Spacing="10" />
+                    </ItemsRepeater.Layout>
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="vm:OptimizationItemViewModel">
+                            <controls:SettingActionRow
+                                Glyph="{x:Bind Glyph}"
+                                Title="{x:Bind Title}"
+                                Summary="{x:Bind Summary}"
+                                StatusText="{x:Bind StatusText}"
+                                StatusVariant="{x:Bind StatusVariant}"
+                                ShowStatusBadge="True"
+                                RiskKind="{x:Bind RiskKind}"
+                                ShowRiskBadge="True"
+                                RequiresAdmin="{x:Bind RequiresAdmin}"
+                                DetailsHeader="Inspect registry preview, expected benefit, risks, and rollback policy">
+                                <controls:SettingActionRow.ActionContent>
+                                    <Button
+                                        Content="{x:Bind ActionButtonLabel}"
+                                        IsEnabled="{x:Bind CanApply}"
+                                        Style="{StaticResource PcPrimaryButtonStyle}"
+                                        Tag="{x:Bind}"
+                                        Click="OnReviewAndApplyClick"
+                                        AutomationProperties.Name="{x:Bind Title}" />
+                                </controls:SettingActionRow.ActionContent>
+                                <controls:SettingActionRow.DetailsContent>
+                                    <StackPanel Spacing="10">
+                                        <controls:KeyValueSpecRow Label="Why It Helps" Value="{x:Bind WhyItHelps}" />
+                                        <controls:KeyValueSpecRow Label="Expected Benefit" Value="{x:Bind ExpectedBenefit}" />
+                                        <controls:KeyValueSpecRow Label="Risks &amp; Side Effects" Value="{x:Bind RisksAndSideEffects}" />
+                                        <controls:KeyValueSpecRow Label="Supported Windows" Value="{x:Bind SupportedWindowsVersions}" />
+                                        <controls:KeyValueSpecRow Label="Hardware Qualification" Value="{x:Bind ApplicabilityReason}" SecondaryNote="{x:Bind HardwareRequirements}" />
+                                        <controls:KeyValueSpecRow Label="Measurement Hint" Value="{x:Bind MeasurementHint}" />
+                                        <controls:KeyValueSpecRow Label="Reversal Guarantee" Value="{x:Bind ReversalGuarantee}" ShowDivider="False" />
+
+                                        <TextBlock Text="Exact Registry / Setting Preview" Style="{StaticResource PcCaptionTextStyle}" FontWeight="SemiBold" Margin="0,4,0,0" />
+                                        <ItemsRepeater ItemsSource="{x:Bind Previews}">
+                                            <ItemsRepeater.Layout>
+                                                <StackLayout Spacing="6" />
+                                            </ItemsRepeater.Layout>
+                                            <ItemsRepeater.ItemTemplate>
+                                                <DataTemplate x:DataType="models:SettingChangePreview">
+                                                    <Border Background="{ThemeResource PcCardBackgroundBrush}" BorderBrush="{ThemeResource PcBorderSubtleBrush}" BorderThickness="1" CornerRadius="4" Padding="10,8,10,8">
+                                                        <StackPanel Spacing="2">
+                                                            <TextBlock Text="{x:Bind Location}" Style="{StaticResource PcMonospaceTextStyle}" Foreground="{ThemeResource PcTextSecondaryBrush}" />
+                                                            <TextBlock Style="{StaticResource PcMonospaceTextStyle}">
+                                                                <Run Text="{x:Bind KeyOrSetting}" FontWeight="SemiBold" />
+                                                                <Run Text=": " />
+                                                                <Run Text="{x:Bind CurrentValue}" />
+                                                                <Run Text="  →  " />
+                                                                <Run Text="{x:Bind ProposedValue}" FontWeight="SemiBold" />
+                                                            </TextBlock>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsRepeater.ItemTemplate>
+                                        </ItemsRepeater>
+
+                                        <HyperlinkButton
+                                            Content="Open official Microsoft documentation (HTTPS)"
+                                            Tag="{x:Bind DocumentationUrl}"
+                                            Style="{StaticResource PcSubtleLinkButtonStyle}"
+                                            Click="OnDocumentationLinkClick" />
+                                    </StackPanel>
+                                </controls:SettingActionRow.DetailsContent>
+                            </controls:SettingActionRow>
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+            </StackPanel>
+
+            <!-- Section 2: Interactive Before-and-After Measurement Panel -->
+            <Border Style="{StaticResource PcSectionCardStyle}">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="Before-and-After Measurement" Style="{StaticResource PcSectionHeadingTextStyle}" AutomationProperties.HeadingLevel="Level2" />
+                    <TextBlock
+                        Text="Capture real point-in-time Windows counters before and after applying maintenance actions. Configuration changes are listed separately from measured deltas."
+                        Style="{StaticResource PcBodySecondaryTextStyle}" />
+
+                    <!-- Capture Controls -->
+                    <Grid ColumnSpacing="12" RowSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox
+                            Grid.Column="0"
+                            Header="Snapshot label (optional)"
+                            PlaceholderText="e.g., Before disabling startup apps"
+                            Text="{x:Bind ViewModel.SnapshotLabelInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            AutomationProperties.Name="Optional measurement snapshot label" />
+
+                        <Button
+                            Grid.Column="1"
+                            Content="Capture Before Baseline"
+                            Style="{StaticResource PcSecondaryButtonStyle}"
+                            VerticalAlignment="Bottom"
+                            Command="{x:Bind ViewModel.CaptureBeforeBaselineCommand}"
+                            IsEnabled="{x:Bind InvertBool(ViewModel.IsCapturingSnapshot), Mode=OneWay}" />
+
+                        <Button
+                            Grid.Column="2"
+                            Content="Capture After Snapshot"
+                            Style="{StaticResource PcPrimaryButtonStyle}"
+                            VerticalAlignment="Bottom"
+                            Command="{x:Bind ViewModel.CaptureAfterSnapshotCommand}"
+                            IsEnabled="{x:Bind InvertBool(ViewModel.IsCapturingSnapshot), Mode=OneWay}" />
+                    </Grid>
+
+                    <ProgressBar
+                        IsIndeterminate="True"
+                        Visibility="{x:Bind BoolToVisibility(ViewModel.IsCapturingSnapshot), Mode=OneWay}"
+                        AutomationProperties.Name="Sampling Windows performance counters" />
+
+                    <!-- Snapshot Selectors -->
+                    <Grid ColumnSpacing="16" RowSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <ComboBox
+                            Grid.Column="0"
+                            Header="Before Baseline Snapshot"
+                            HorizontalAlignment="Stretch"
+                            ItemsSource="{x:Bind ViewModel.SnapshotChoices}"
+                            SelectedItem="{x:Bind ViewModel.SelectedBeforeSnapshot, Mode=TwoWay}"
+                            DisplayMemberPath="DisplayLabel"
+                            AutomationProperties.Name="Select Before Baseline Snapshot" />
+
+                        <ComboBox
+                            Grid.Column="1"
+                            Header="After Comparison Snapshot"
+                            HorizontalAlignment="Stretch"
+                            ItemsSource="{x:Bind ViewModel.SnapshotChoices}"
+                            SelectedItem="{x:Bind ViewModel.SelectedAfterSnapshot, Mode=TwoWay}"
+                            DisplayMemberPath="DisplayLabel"
+                            AutomationProperties.Name="Select After Comparison Snapshot" />
+                    </Grid>
+
+                    <!-- Comparison Result -->
+                    <TextBlock
+                        Text="{x:Bind ViewModel.ComparisonHeader, Mode=OneWay}"
+                        Style="{StaticResource PcCardTitleTextStyle}"
+                        AutomationProperties.HeadingLevel="Level3" />
+
+                    <StackPanel Spacing="14" Visibility="{x:Bind ViewModel.HasComparisonVisibility, Mode=OneWay}">
+                        <!-- 2A. Configuration Changes Applied -->
+                        <Border Style="{StaticResource PcInsetPanelStyle}">
+                            <StackPanel Spacing="6">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Text="Configuration Changes Applied Between Snapshots" Style="{StaticResource PcCardTitleTextStyle}" />
+                                    <controls:StatusBadge Text="Configuration Log" Variant="Neutral" />
+                                </StackPanel>
+
+                                <TextBlock
+                                    Text="No PC Steward configuration changes were applied between these two snapshots."
+                                    Style="{StaticResource PcBodySecondaryTextStyle}"
+                                    Visibility="{x:Bind ViewModel.NoConfigChangesVisibility, Mode=OneWay}" />
+
+                                <ItemsRepeater
+                                    ItemsSource="{x:Bind ViewModel.ConfigurationChangesApplied}"
+                                    Visibility="{x:Bind ViewModel.HasConfigChangesVisibility, Mode=OneWay}">
+                                    <ItemsRepeater.Layout>
+                                        <StackLayout Spacing="4" />
+                                    </ItemsRepeater.Layout>
+                                    <ItemsRepeater.ItemTemplate>
+                                        <DataTemplate x:DataType="x:String">
+                                            <TextBlock Text="{x:Bind}" Style="{StaticResource PcBodyTextStyle}" />
+                                        </DataTemplate>
+                                    </ItemsRepeater.ItemTemplate>
+                                </ItemsRepeater>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- 2B. Measured System Deltas -->
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Measured System Deltas" Style="{StaticResource PcCardTitleTextStyle}" />
+                            <ItemsRepeater ItemsSource="{x:Bind ViewModel.MeasuredDeltas}">
+                                <ItemsRepeater.Layout>
+                                    <StackLayout Spacing="0" />
+                                </ItemsRepeater.Layout>
+                                <ItemsRepeater.ItemTemplate>
+                                    <DataTemplate x:DataType="models:MetricDelta">
+                                        <controls:MetricComparisonRow
+                                            MetricName="{x:Bind MetricName}"
+                                            BeforeValue="{x:Bind BeforeDisplay}"
+                                            AfterValue="{x:Bind AfterDisplay}"
+                                            DeltaValue="{x:Bind DeltaDisplay}"
+                                            InterpretationNote="{x:Bind InterpretationNote}"
+                                            IsConfigurationFactOnly="{x:Bind IsConfigurationFactOnly}" />
+                                    </DataTemplate>
+                                </ItemsRepeater.ItemTemplate>
+                            </ItemsRepeater>
+                        </StackPanel>
+
+                        <InfoBar
+                            IsOpen="True"
+                            IsClosable="False"
+                            Severity="Informational"
+                            Title="Honest measurement methodology"
+                            Message="{x:Bind ViewModel.ComparisonMethodology, Mode=OneWay}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Section 3: Background Top-Memory Process Inspector -->
+            <Border Style="{StaticResource PcSectionCardStyle}">
+                <StackPanel Spacing="12">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="Top Memory Background Processes (Read-Only)" Style="{StaticResource PcSectionHeadingTextStyle}" AutomationProperties.HeadingLevel="Level2" />
+                            <TextBlock
+                                Text="Inspect active memory footprints honestly. Protected Windows system processes are clearly labeled and never terminated."
+                                Style="{StaticResource PcBodySecondaryTextStyle}" />
+                        </StackPanel>
+                        <Button
+                            Grid.Column="1"
+                            Content="Refresh Process Sample"
+                            Style="{StaticResource PcSecondaryButtonStyle}"
+                            Command="{x:Bind ViewModel.RefreshTopProcessesCommand}"
+                            IsEnabled="{x:Bind InvertBool(ViewModel.IsSamplingProcesses), Mode=OneWay}"
+                            VerticalAlignment="Top" />
+                    </Grid>
+
+                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.TopProcesses}">
+                        <ItemsRepeater.Layout>
+                            <StackLayout Spacing="6" />
+                        </ItemsRepeater.Layout>
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="vm:BackgroundProcessDisplayItem">
+                                <Border Style="{StaticResource PcInsetPanelStyle}">
+                                    <Grid ColumnSpacing="12" RowSpacing="4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Spacing="3">
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <TextBlock Text="{x:Bind Name}" Style="{StaticResource PcCardTitleTextStyle}" />
+                                                <controls:StatusBadge Text="{x:Bind StatusText}" Variant="{x:Bind StatusVariant}" />
+                                            </StackPanel>
+                                            <TextBlock Text="{x:Bind Description}" Style="{StaticResource PcCaptionTextStyle}" />
+                                            <TextBlock Text="{x:Bind Note}" Style="{StaticResource PcCaptionTextStyle}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="2">
+                                            <TextBlock Text="{x:Bind MemoryDisplay}" Style="{StaticResource PcMonospaceTextStyle}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                                            <TextBlock Text="{x:Bind ThreadsDisplay}" Style="{StaticResource PcCaptionTextStyle}" HorizontalAlignment="Right" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

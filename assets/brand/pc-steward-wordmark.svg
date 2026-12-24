@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 160" width="540" height="160" role="img" aria-labelledby="pc-steward-wordmark-title pc-steward-wordmark-desc">
+  <title id="pc-steward-wordmark-title">PC Steward Horizontal Wordmark</title>
+  <desc id="pc-steward-wordmark-desc">PC Steward geometric chassis-shield emblem alongside the PC Steward wordmark and subtitle.</desc>
+  <!-- Emblem scaled 0.5x (128x128 bounding box positioned at x=16, y=16; exact outer shield spans x=32..128, y=24..136) -->
+  <g transform="translate(16 16) scale(0.5)">
+    <path d="M 64 16 L 192 16 L 224 48 L 224 176 L 128 240 L 32 176 L 32 48 Z" fill="#1D5B9E"/>
+    <path d="M 64 16 L 192 16 L 224 48 L 200 58 L 182 40 L 74 40 L 56 58 L 32 48 Z" fill="#2B6FB8"/>
+    <path d="M 74 40 L 182 40 L 200 58 L 200 163 L 128 211 L 56 163 L 56 58 Z" fill="#1A2332"/>
+    <path d="M 88 68 L 176 68 L 176 88 L 100 88 L 100 128 L 80 128 L 80 76 Z" fill="#F8FAFC"/>
+    <path d="M 156 104 L 176 104 L 176 156 L 168 164 L 80 164 L 80 144 L 156 144 Z" fill="#C8D9EC"/>
+    <rect x="112" y="100" width="32" height="32" fill="#2FA896"/>
+  </g>
+  <!-- Typographic lockup aligned to emblem optical center -->
+  <text x="156" y="88" font-family="'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="56" font-weight="600" letter-spacing="-0.8" fill="#1A2332">PC Steward</text>
+  <text x="158" y="118" font-family="'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="17" font-weight="400" letter-spacing="0.1" fill="#4A5A70">Windows Maintenance &amp; Optimization Utility</text>
+</svg>

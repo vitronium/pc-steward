@@ -1,0 +1,174 @@
+<Page
+    x:Class="PcSteward.App.Views.PowerBatteryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:PcSteward.App.Controls"
+    xmlns:vm="using:PcSteward.App.ViewModels"
+    Background="{ThemeResource PcCanvasBackgroundBrush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Padding="{StaticResource PcPagePadding}" Spacing="20" MaxWidth="1160" HorizontalAlignment="Stretch">
+            <controls:PageHeader
+                Title="Power &amp; Battery"
+                Subtitle="Laptop-aware battery telemetry, reversible Windows power plans, and standard-API thermal diagnostics (zero Ring-0 kernel drivers).">
+                <controls:PageHeader.ActionContent>
+                    <Button
+                        Style="{StaticResource PcSecondaryButtonStyle}"
+                        Command="{x:Bind ViewModel.RefreshPowerCommand}"
+                        IsEnabled="{x:Bind InvertBool(ViewModel.IsBusy), Mode=OneWay}"
+                        AccessKey="R">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon FontFamily="{ThemeResource SymbolThemeFontFamily}" Glyph="&#xE72C;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                            <TextBlock Text="Refresh Power &amp; Thermals" />
+                        </StackPanel>
+                    </Button>
+                </controls:PageHeader.ActionContent>
+            </controls:PageHeader>
+
+            <controls:EmptyStatePanel
+                Visibility="{x:Bind ViewModel.EmptyVisibility, Mode=OneWay}"
+                IsLoading="True"
+                Glyph="&#xE83F;"
+                Title="Reading power plans and battery telemetry..." />
+
+            <StackPanel Spacing="20" Visibility="{x:Bind ViewModel.ContentVisibility, Mode=OneWay}">
+                <TextBlock Text="{x:Bind ViewModel.FormFactorSummary, Mode=OneWay}" Style="{StaticResource PcBodySecondaryTextStyle}" />
+
+                <!-- Modern Standby (S0ix) Notice -->
+                <InfoBar
+                    IsOpen="True"
+                    IsClosable="False"
+                    Severity="Informational"
+                    Visibility="{x:Bind ViewModel.ModernStandbyVisibility, Mode=OneWay}"
+                    Title="Windows Modern Standby (S0ix) detected"
+                    Message="Modern Standby systems typically expose only the Balanced power scheme and manage efficiency through Windows Settings -> System -> Power &amp; battery -> Power mode." />
+
+                <!-- Battery Health Section (Laptop) -->
+                <Border Style="{StaticResource PcSectionCardStyle}" Visibility="{x:Bind ViewModel.BatterySectionVisibility, Mode=OneWay}">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Battery Health &amp; Capacity" Style="{StaticResource PcSectionHeadingTextStyle}" AutomationProperties.HeadingLevel="Level2" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                                <controls:StatusBadge Text="{x:Bind ViewModel.AcDcBadgeText, Mode=OneWay}" Variant="{x:Bind ViewModel.AcDcBadgeVariant, Mode=OneWay}" />
+                                <controls:StatusBadge Text="{x:Bind ViewModel.WearPercentText, Mode=OneWay}" Variant="{x:Bind ViewModel.WearBadgeVariant, Mode=OneWay}" AccessiblePrefix="Battery wear" />
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel Spacing="6">
+                            <Grid>
+                                <TextBlock Text="{x:Bind ViewModel.BatteryName, Mode=OneWay}" Style="{StaticResource PcBodyTextStyle}" FontWeight="SemiBold" />
+                                <TextBlock Text="{x:Bind ViewModel.ChargePercentText, Mode=OneWay}" Style="{StaticResource PcMonospaceTextStyle}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                            </Grid>
+                            <ProgressBar
+                                Minimum="0"
+                                Maximum="100"
+                                Value="{x:Bind ViewModel.ChargePercentValue, Mode=OneWay}"
+                                Height="8"
+                                CornerRadius="2"
+                                AutomationProperties.Name="{x:Bind ViewModel.ChargePercentText, Mode=OneWay}" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="0">
+                            <controls:KeyValueSpecRow Label="Design Capacity" Value="{x:Bind ViewModel.DesignCapacityText, Mode=OneWay}" IsMonospace="True" />
+                            <controls:KeyValueSpecRow Label="Full-Charge Capacity" Value="{x:Bind ViewModel.FullChargeCapacityText, Mode=OneWay}" IsMonospace="True" />
+                            <controls:KeyValueSpecRow Label="Capacity Wear" Value="{x:Bind ViewModel.WearPercentText, Mode=OneWay}" />
+                            <controls:KeyValueSpecRow Label="Charge Cycle Count" Value="{x:Bind ViewModel.CycleCountText, Mode=OneWay}" />
+                            <controls:KeyValueSpecRow Label="Plain-English Assessment" Value="{x:Bind ViewModel.BatteryAssessment, Mode=OneWay}" ShowDivider="False" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Desktop Power Notice (when no battery is present) -->
+                <InfoBar
+                    IsOpen="True"
+                    IsClosable="False"
+                    Severity="Informational"
+                    Visibility="{x:Bind ViewModel.DesktopPowerNoticeVisibility, Mode=OneWay}"
+                    Title="Desktop / AC-only system detected"
+                    Message="No internal laptop battery was detected on this machine. Power plan tuning and standard-API thermal/frequency monitoring remain active below." />
+
+                <!-- Recommendations -->
+                <Border Style="{StaticResource PcInsetPanelStyle}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Power &amp; Efficiency Assessment" Style="{StaticResource PcCardTitleTextStyle}" AutomationProperties.HeadingLevel="Level2" />
+                        <ItemsRepeater ItemsSource="{x:Bind ViewModel.Recommendations}">
+                            <ItemsRepeater.Layout>
+                                <StackLayout Spacing="4" />
+                            </ItemsRepeater.Layout>
+                            <ItemsRepeater.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <TextBlock Text="{x:Bind}" Style="{StaticResource PcBodyTextStyle}" />
+                                </DataTemplate>
+                            </ItemsRepeater.ItemTemplate>
+                        </ItemsRepeater>
+                    </StackPanel>
+                </Border>
+
+                <!-- Active & Available Power Plans -->
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Windows Power Plans" Style="{StaticResource PcSectionHeadingTextStyle}" AutomationProperties.HeadingLevel="Level2" />
+                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.PowerPlans}">
+                        <ItemsRepeater.Layout>
+                            <StackLayout Spacing="10" />
+                        </ItemsRepeater.Layout>
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="vm:PowerPlanItemViewModel">
+                                <controls:SettingActionRow
+                                    Glyph="&#xE945;"
+                                    Title="{x:Bind Name}"
+                                    Summary="{x:Bind Description}"
+                                    StatusText="{x:Bind StatusText}"
+                                    StatusVariant="{x:Bind StatusVariant}"
+                                    ShowStatusBadge="True"
+                                    DetailsHeader="Inspect power plan GUID and laptop/desktop guidance">
+                                    <controls:SettingActionRow.ActionContent>
+                                        <Button
+                                            Content="{x:Bind ButtonLabel}"
+                                            IsEnabled="{x:Bind CanSwitch}"
+                                            Style="{StaticResource PcSecondaryButtonStyle}"
+                                            Tag="{x:Bind}"
+                                            Click="OnSwitchPowerPlanClick" />
+                                    </controls:SettingActionRow.ActionContent>
+                                    <controls:SettingActionRow.DetailsContent>
+                                        <StackPanel Spacing="4">
+                                            <controls:KeyValueSpecRow Label="Scheme GUID" Value="{x:Bind Guid}" IsMonospace="True" />
+                                            <controls:KeyValueSpecRow Label="Safety Guidance" Value="{x:Bind CautionNote}" ShowDivider="False" />
+                                        </StackPanel>
+                                    </controls:SettingActionRow.DetailsContent>
+                                </controls:SettingActionRow>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+                </StackPanel>
+
+                <!-- Standard-API Thermal & Throttling Diagnostics -->
+                <Border Style="{StaticResource PcSectionCardStyle}">
+                    <StackPanel Spacing="10">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Standard-API Thermal &amp; Throttling Diagnostics" Style="{StaticResource PcSectionHeadingTextStyle}" AutomationProperties.HeadingLevel="Level2" />
+                            <controls:StatusBadge
+                                Grid.Column="1"
+                                Text="{x:Bind ViewModel.ThermalStatusText, Mode=OneWay}"
+                                Variant="{x:Bind ViewModel.ThermalStatusVariant, Mode=OneWay}"
+                                AccessiblePrefix="Thermal diagnostic" />
+                        </Grid>
+
+                        <controls:KeyValueSpecRow Label="CPU % of Maximum Frequency" Value="{x:Bind ViewModel.MaxFreqPercentText, Mode=OneWay}" IsMonospace="True" />
+                        <controls:KeyValueSpecRow Label="CPU % Processor Performance" Value="{x:Bind ViewModel.CpuPerfPercentText, Mode=OneWay}" IsMonospace="True" />
+                        <controls:KeyValueSpecRow Label="ACPI Thermal Zone Temperature" Value="{x:Bind ViewModel.AcpiTempText, Mode=OneWay}" IsMonospace="True" />
+                        <controls:KeyValueSpecRow Label="Telemetry Source" Value="{x:Bind ViewModel.SensorSourceDescription, Mode=OneWay}" />
+                        <controls:KeyValueSpecRow Label="Security &amp; Sensor Transparency" Value="{x:Bind ViewModel.HonestLimitationNote, Mode=OneWay}" ShowDivider="False" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

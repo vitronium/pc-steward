@@ -1,0 +1,66 @@
+name: CI Build and Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "true"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore Core, App, and Tests (win-x64)
+        run: |
+          dotnet restore src/PcSteward.Core/PcSteward.Core.csproj -r win-x64
+          dotnet restore src/PcSteward.App/PcSteward.App.csproj -r win-x64
+          dotnet restore tests/PcSteward.Core.Tests/PcSteward.Core.Tests.csproj -r win-x64
+
+      - name: Build Core library (Release)
+        run: dotnet build src/PcSteward.Core/PcSteward.Core.csproj -c Release -r win-x64 -p:Platform=x64 --no-restore
+
+      - name: Build WinUI 3 Application (Release)
+        run: dotnet build src/PcSteward.App/PcSteward.App.csproj -c Release -r win-x64 -p:Platform=x64 --no-restore
+
+      - name: Run Unit, Security, and Rollback Tests
+        run: dotnet test tests/PcSteward.Core.Tests/PcSteward.Core.Tests.csproj -c Release -r win-x64 -p:Platform=x64 --verbosity normal --logger "trx;LogFileName=test-results.trx"
+
+      - name: Verify Zero Prohibited Security Weakening Patterns
+        shell: pwsh
+        run: |
+          $forbidden = @("DisableAntiSpyware", "DisableRealtimeMonitoring", "WinRing0", "Stop-Service WinDefend")
+          $srcFiles = Get-ChildItem -Path src -Recurse -Include *.cs,*.xaml
+          foreach ($f in $srcFiles) {
+            if ($f.Name -eq "SecurityPolicyGuard.cs") { continue }
+            $content = Get-Content $f.FullName -Raw
+            foreach ($pattern in $forbidden) {
+              if ($content -match [regex]::Escape($pattern)) {
+                Write-Error "Forbidden security-weakening pattern '$pattern' found in $($f.FullName)"
+                exit 1
+              }
+            }
+          }
+          Write-Host "Security static pattern check passed."
+
+      - name: Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-win-x64
+          path: "**/TestResults/test-results.trx"

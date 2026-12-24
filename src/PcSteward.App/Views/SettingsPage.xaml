@@ -1,0 +1,196 @@
+<Page
+    x:Class="PcSteward.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:PcSteward.App.Controls"
+    Background="{ThemeResource PcCanvasBackgroundBrush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Padding="{StaticResource PcPagePadding}" Spacing="20" MaxWidth="1040" HorizontalAlignment="Stretch">
+            <controls:PageHeader
+                Title="Settings &amp; Accessibility"
+                Subtitle="Theme, Windows High Contrast, reduced motion, opt-in network consent, backup paths, and local diagnostic export." />
+
+            <!-- Appearance & Accessibility -->
+            <Border Style="{StaticResource PcSectionCardStyle}">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="Appearance &amp; Accessibility" Style="{StaticResource PcSectionHeadingTextStyle}" AutomationProperties.HeadingLevel="Level2" />
+
+                    <Grid ColumnSpacing="16" RowSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Spacing="3">
+                            <TextBlock Text="Application Theme" Style="{StaticResource PcCardTitleTextStyle}" />
+                            <TextBlock Text="Honors Windows system light/dark preference or your explicit override. Automatically yields to Windows High Contrast." Style="{StaticResource PcCaptionTextStyle}" />
+                        </StackPanel>
+                        <ComboBox
+                            Grid.Column="1"
+                            MinWidth="260"
+                            ItemsSource="{x:Bind ViewModel.ThemeOptions}"
+                            SelectedIndex="{x:Bind ViewModel.SelectedThemeIndex, Mode=TwoWay}"
+                            AutomationProperties.Name="Application Theme Preference" />
+                    </Grid>
+
+                    <Border Style="{StaticResource PcInsetPanelStyle}">
+                        <StackPanel Spacing="6">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="Windows High Contrast Status" Style="{StaticResource PcBodyTextStyle}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <controls:StatusBadge
+                                    Text="{x:Bind ViewModel.HighContrastStatusText, Mode=OneWay}"
+                                    Variant="{x:Bind ViewModel.HighContrastBadgeVariant, Mode=OneWay}"
+                                    AccessiblePrefix="High Contrast state" />
+                            </StackPanel>
+                            <TextBlock Text="{x:Bind ViewModel.HighContrastDetailNote, Mode=OneWay}" Style="{StaticResource PcCaptionTextStyle}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Grid ColumnSpacing="16" RowSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Spacing="3">
+                            <TextBlock Text="Reduced Motion &amp; Transitions" Style="{StaticResource PcCardTitleTextStyle}" />
+                            <TextBlock Text="{x:Bind ViewModel.MotionStatusSummary, Mode=OneWay}" Style="{StaticResource PcCaptionTextStyle}" />
+                        </StackPanel>
+                        <ComboBox
+                            Grid.Column="1"
+                            MinWidth="260"
+                            ItemsSource="{x:Bind ViewModel.ReducedMotionOptions}"
+                            SelectedIndex="{x:Bind ViewModel.SelectedReducedMotionIndex, Mode=TwoWay}"
+                            AutomationProperties.Name="Reduced Motion Preference" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Privacy & Network Consent -->
+            <Border Style="{StaticResource PcSectionCardStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Privacy &amp; External Network Consent" Style="{StaticResource PcSectionHeadingTextStyle}" AutomationProperties.HeadingLevel="Level2" />
+
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="Allow opt-in Windows Update driver catalog checks without extra prompt" Style="{StaticResource PcCardTitleTextStyle}" />
+                            <TextBlock
+                                Text="Off by default. Even when enabled, PC Steward never performs background network calls — queries to Microsoft's Windows Update Agent (windowsupdate.com) only happen when you explicitly click 'Check Windows Update (Opt-In)' on the Drivers page."
+                                Style="{StaticResource PcCaptionTextStyle}" />
+                        </StackPanel>
+                        <ToggleSwitch
+                            Grid.Column="1"
+                            IsOn="{x:Bind ViewModel.AllowExternalDriverLookups, Mode=TwoWay}"
+                            OnContent="Allowed"
+                            OffContent="Prompt First"
+                            VerticalAlignment="Center"
+                            AutomationProperties.Name="Allow opt-in external driver lookups" />
+                    </Grid>
+
+                    <Button
+                        Content="View Session Network Audit Log"
+                        Style="{StaticResource PcSecondaryButtonStyle}"
+                        Command="{x:Bind ViewModel.OpenNetworkAuditCommand}"
+                        HorizontalAlignment="Left" />
+                </StackPanel>
+            </Border>
+
+            <!-- Safety & Backups -->
+            <Border Style="{StaticResource PcSectionCardStyle}">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="Safety, Restore Points &amp; Local Storage" Style="{StaticResource PcSectionHeadingTextStyle}" AutomationProperties.HeadingLevel="Level2" />
+
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="Create Windows System Restore Point before Administrator changes" Style="{StaticResource PcCardTitleTextStyle}" />
+                            <TextBlock
+                                Text="Default ON. When running as Administrator, PC Steward attempts to create a Windows Restore Point in addition to recording exact individual snapshots in the transaction journal."
+                                Style="{StaticResource PcCaptionTextStyle}" />
+                        </StackPanel>
+                        <ToggleSwitch
+                            Grid.Column="1"
+                            IsOn="{x:Bind ViewModel.CreateRestorePointBeforeAdminChanges, Mode=TwoWay}"
+                            OnContent="On"
+                            OffContent="Off"
+                            VerticalAlignment="Center"
+                            AutomationProperties.Name="Create System Restore Point before Administrator changes" />
+                    </Grid>
+
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Driver Backup Folder (pnputil exports)" Style="{StaticResource PcCardTitleTextStyle}" />
+                        <Border Style="{StaticResource PcInsetPanelStyle}">
+                            <TextBlock Text="{x:Bind ViewModel.DriverBackupDirectory, Mode=OneWay}" Style="{StaticResource PcMonospaceTextStyle}" />
+                        </Border>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="Choose Folder..." Style="{StaticResource PcSecondaryButtonStyle}" Command="{x:Bind ViewModel.ChooseDriverBackupFolderCommand}" />
+                            <Button Content="Reset Default" Style="{StaticResource PcSecondaryButtonStyle}" Command="{x:Bind ViewModel.ResetDriverBackupFolderCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Spacing="0">
+                        <controls:KeyValueSpecRow Label="Settings File" Value="{x:Bind ViewModel.SettingsFilePath}" IsMonospace="True" />
+                        <controls:KeyValueSpecRow Label="Transaction Journal File" Value="{x:Bind ViewModel.JournalFilePath}" IsMonospace="True" ShowDivider="False" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Redacted Local Diagnostic Report -->
+            <Border Style="{StaticResource PcSectionCardStyle}">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Redacted Local Diagnostic Export" Style="{StaticResource PcSectionHeadingTextStyle}" AutomationProperties.HeadingLevel="Level2" />
+                    <TextBlock
+                        Text="Export a human-readable JSON summary of hardware specs, power/thermal diagnostics, and journal counts for troubleshooting. Serial numbers, SMBIOS UUIDs, CPU IDs, MAC addresses, and personal files are never included."
+                        Style="{StaticResource PcBodySecondaryTextStyle}" />
+                    <Button
+                        Content="Export Redacted Local Diagnostic Report (JSON)..."
+                        Style="{StaticResource PcPrimaryButtonStyle}"
+                        Command="{x:Bind ViewModel.ExportRedactedDiagnosticReportCommand}"
+                        IsEnabled="{x:Bind InvertBool(ViewModel.IsExporting), Mode=OneWay}"
+                        HorizontalAlignment="Left" />
+                </StackPanel>
+            </Border>
+
+            <!-- About PC Steward -->
+            <Border Style="{StaticResource PcSectionCardStyle}">
+                <Grid ColumnSpacing="20" RowSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Brand Mark with mandated ≥25% clearspace -->
+                    <Border
+                        Grid.Column="0"
+                        Padding="16"
+                        Background="{ThemeResource PcSubtleSurfaceBrush}"
+                        BorderBrush="{ThemeResource PcBorderSubtleBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        VerticalAlignment="Top">
+                        <Image
+                            Source="ms-appx:///Assets/pc-steward-logo.png"
+                            Width="64"
+                            Height="64"
+                            Stretch="Uniform"
+                            AutomationProperties.Name="PC Steward emblem" />
+                    </Border>
+
+                    <StackPanel Grid.Column="1" Spacing="6">
+                        <TextBlock Text="About PC Steward" Style="{StaticResource PcSectionHeadingTextStyle}" AutomationProperties.HeadingLevel="Level2" />
+                        <controls:KeyValueSpecRow Label="Version" Value="1.0.0 (Native WinUI 3 / .NET 8 / Windows App SDK)" />
+                        <controls:KeyValueSpecRow Label="License" Value="MIT License — Free &amp; Open Source" />
+                        <controls:KeyValueSpecRow Label="Privacy Commitment" Value="100% local by default: zero telemetry, zero ads, zero scareware, zero accounts, zero Ring-0 kernel drivers." />
+                        <controls:KeyValueSpecRow Label="Accessibility Commitment" Value="WCAG 2.1 AA contrast tokens, full keyboard navigation, Windows Narrator landmarks &amp; live regions, High Contrast ThemeDictionaries, 100%–225%+ DPI reflow, and reduced motion support." ShowDivider="False" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

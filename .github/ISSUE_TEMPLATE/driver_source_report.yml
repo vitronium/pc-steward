@@ -1,0 +1,25 @@
+name: Driver Source or Matching Issue
+description: Report an incorrect OEM driver match, missing official vendor portal, or driver signature/rollback issue.
+title: "[Driver]: "
+labels: ["drivers"]
+body:
+  - type: input
+    id: manufacturer
+    attributes:
+      label: Device or OEM manufacturer
+      placeholder: "Intel, AMD, NVIDIA, Dell, HP, Lenovo, ASUS, Acer, MSI, Microsoft Surface"
+    validations:
+      required: true
+  - type: input
+    id: hwid
+    attributes:
+      label: Hardware ID (PCI/USB/HDAUDIO — omit serial numbers)
+      placeholder: "PCI\\VEN_8086&DEV_..."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Observed vs. expected driver source or status
+    validations:
+      required: true

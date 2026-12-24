@@ -1,0 +1,31 @@
+name: Accessibility Issue
+description: Report keyboard navigation, Windows Narrator, High Contrast, DPI scaling, focus, or reduced-motion issues.
+title: "[Accessibility]: "
+labels: ["accessibility"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Accessibility category
+      options:
+        - Screen reader (Windows Narrator / NVDA / JAWS)
+        - Keyboard-only navigation / focus order
+        - High Contrast theme
+        - Display scaling (125% - 225%+)
+        - Color contrast / color-only meaning
+        - Reduced motion
+    validations:
+      required: true
+  - type: input
+    id: screen
+    attributes:
+      label: Affected section or dialog
+      placeholder: "Drivers, Startup, Settings..."
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description of barrier and expected accessible behavior
+    validations:
+      required: true

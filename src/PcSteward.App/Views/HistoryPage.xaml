@@ -1,0 +1,143 @@
+<Page
+    x:Class="PcSteward.App.Views.HistoryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:PcSteward.App.Controls"
+    xmlns:vm="using:PcSteward.App.ViewModels"
+    Background="{ThemeResource PcCanvasBackgroundBrush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Padding="{StaticResource PcPagePadding}" Spacing="20" MaxWidth="1160" HorizontalAlignment="Stretch">
+            <controls:PageHeader
+                Title="Optimization History &amp; Rollback Journal"
+                Subtitle="Tamper-checked local JSON audit log persisting exact before/after snapshots across reboots.">
+                <controls:PageHeader.ActionContent>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button
+                            Content="Refresh History"
+                            Style="{StaticResource PcSecondaryButtonStyle}"
+                            Command="{x:Bind ViewModel.RefreshHistoryCommand}"
+                            IsEnabled="{x:Bind InvertBool(ViewModel.IsBusy), Mode=OneWay}"
+                            AccessKey="R" />
+                        <Button
+                            Content="Undo All Reversible..."
+                            Style="{StaticResource PcPrimaryButtonStyle}"
+                            Command="{x:Bind ViewModel.UndoAllReversibleCommand}"
+                            IsEnabled="{x:Bind CanUndoAll(ViewModel.HasReversibleEntries, ViewModel.IsBusy), Mode=OneWay}"
+                            AccessKey="U" />
+                    </StackPanel>
+                </controls:PageHeader.ActionContent>
+            </controls:PageHeader>
+
+            <!-- Journal Summary Strip -->
+            <Border Style="{StaticResource PcInsetPanelStyle}">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="{x:Bind ViewModel.JournalSummary, Mode=OneWay}" Style="{StaticResource PcBodyTextStyle}" FontWeight="SemiBold" />
+                    <TextBlock Style="{StaticResource PcCaptionTextStyle}">
+                        <Run Text="Local journal file: " />
+                        <Run Text="{x:Bind ViewModel.JournalPath}" FontFamily="{StaticResource PcMonospaceFontFamily}" />
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <!-- Transaction Journal Entries -->
+            <StackPanel Spacing="10">
+                <TextBlock Text="Recorded Transactions" Style="{StaticResource PcSectionHeadingTextStyle}" AutomationProperties.HeadingLevel="Level2" />
+
+                <controls:EmptyStatePanel
+                    Visibility="{x:Bind ViewModel.JournalEmptyVisibility, Mode=OneWay}"
+                    Glyph="&#xE81C;"
+                    Title="No changes applied yet"
+                    Description="PC Steward starts strictly read-only. Whenever you approve an optimization, startup toggle, privacy control, power plan switch, cleanup, or driver backup, its exact snapshot appears here." />
+
+                <ItemsRepeater ItemsSource="{x:Bind ViewModel.Entries}">
+                    <ItemsRepeater.Layout>
+                        <StackLayout Spacing="10" />
+                    </ItemsRepeater.Layout>
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="vm:JournalEntryItemViewModel">
+                            <controls:SettingActionRow
+                                Glyph="&#xE81C;"
+                                Title="{x:Bind Title}"
+                                Summary="{x:Bind Description}"
+                                StatusText="{x:Bind StatusBadgeText}"
+                                StatusVariant="{x:Bind StatusBadgeVariant}"
+                                ShowStatusBadge="True"
+                                DetailsHeader="Inspect SHA-256 integrity, exact before/after snapshots, and timestamps">
+                                <controls:SettingActionRow.ActionContent>
+                                    <Button
+                                        Content="{x:Bind UndoButtonLabel}"
+                                        IsEnabled="{x:Bind CanUndo}"
+                                        Style="{StaticResource PcSecondaryButtonStyle}"
+                                        Tag="{x:Bind}"
+                                        Click="OnUndoEntryClick" />
+                                </controls:SettingActionRow.ActionContent>
+                                <controls:SettingActionRow.DetailsContent>
+                                    <StackPanel Spacing="6">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <controls:StatusBadge Text="{x:Bind IntegrityBadgeText}" Variant="{x:Bind IntegrityBadgeVariant}" AccessiblePrefix="Journal integrity" />
+                                            <TextBlock Text="{x:Bind CategoryAndAction}" Style="{StaticResource PcCaptionTextStyle}" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <controls:KeyValueSpecRow Label="Timestamp" Value="{x:Bind TimestampDisplay}" IsMonospace="True" />
+                                        <controls:KeyValueSpecRow Label="Transaction ID" Value="{x:Bind TransactionId}" IsMonospace="True" />
+                                        <controls:KeyValueSpecRow Label="Restore Point" Value="{x:Bind RestorePointInfo}" />
+                                        <controls:KeyValueSpecRow Label="Rollback State" Value="{x:Bind RolledBackInfo}" />
+                                        <controls:KeyValueSpecRow Label="Recorded Snapshots" Value="{x:Bind SnapshotDetailsText}" IsMonospace="True" ShowDivider="False" />
+                                    </StackPanel>
+                                </controls:SettingActionRow.DetailsContent>
+                            </controls:SettingActionRow>
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+            </StackPanel>
+
+            <!-- Saved Before/After Measurement Snapshots -->
+            <Border Style="{StaticResource PcSectionCardStyle}">
+                <StackPanel Spacing="12">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Spacing="3">
+                            <TextBlock Text="Saved Before/After Measurement Snapshots" Style="{StaticResource PcSectionHeadingTextStyle}" AutomationProperties.HeadingLevel="Level2" />
+                            <TextBlock Text="Point-in-time local system snapshots captured for honest before-and-after comparison." Style="{StaticResource PcBodySecondaryTextStyle}" />
+                        </StackPanel>
+                        <Button
+                            Grid.Column="1"
+                            Content="Compare in Performance"
+                            Style="{StaticResource PcSecondaryButtonStyle}"
+                            Command="{x:Bind ViewModel.OpenPerformanceMeasurementCommand}"
+                            VerticalAlignment="Top" />
+                    </Grid>
+
+                    <controls:EmptyStatePanel
+                        Visibility="{x:Bind ViewModel.SnapshotsEmptyVisibility, Mode=OneWay}"
+                        Glyph="&#xE9D9;"
+                        Title="No measurement snapshots saved yet"
+                        Description="Open Performance -> Before-and-After Measurement to capture your first baseline." />
+
+                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.SavedSnapshots}">
+                        <ItemsRepeater.Layout>
+                            <StackLayout Spacing="8" />
+                        </ItemsRepeater.Layout>
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SavedSnapshotDisplayItem">
+                                <Border Style="{StaticResource PcInsetPanelStyle}">
+                                    <StackPanel Spacing="4">
+                                        <Grid ColumnSpacing="12">
+                                            <TextBlock Text="{x:Bind Label}" Style="{StaticResource PcCardTitleTextStyle}" />
+                                            <TextBlock Text="{x:Bind TimestampDisplay}" Style="{StaticResource PcCaptionTextStyle}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                        </Grid>
+                                        <TextBlock Text="{x:Bind MetricsSummary}" Style="{StaticResource PcMonospaceTextStyle}" />
+                                        <TextBlock Text="{x:Bind SecondarySummary}" Style="{StaticResource PcCaptionTextStyle}" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

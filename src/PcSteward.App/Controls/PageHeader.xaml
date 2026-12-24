@@ -1,0 +1,67 @@
+<UserControl
+    x:Class="PcSteward.App.Controls.PageHeader"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:PcSteward.App.Controls">
+
+    <Grid
+        x:Name="HeaderRoot"
+        Padding="0,0,0,16"
+        BorderBrush="{ThemeResource PcBorderSubtleBrush}"
+        BorderThickness="0,0,0,1"
+        Margin="0,0,0,20"
+        SizeChanged="OnHeaderSizeChanged">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Column="0" Grid.Row="0" Spacing="6" Margin="0,0,16,0">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <TextBlock
+                    Text="{x:Bind Title, Mode=OneWay}"
+                    Style="{StaticResource PcPageTitleTextStyle}"
+                    AutomationProperties.HeadingLevel="Level1" />
+            </StackPanel>
+            <TextBlock
+                Text="{x:Bind Subtitle, Mode=OneWay}"
+                Style="{StaticResource PcBodySecondaryTextStyle}"
+                Visibility="{x:Bind SubtitleVisibility, Mode=OneWay}"
+                MaxWidth="780"
+                HorizontalAlignment="Left" />
+            <Grid
+                ColumnSpacing="10"
+                Margin="0,4,0,0"
+                Visibility="{x:Bind PrivilegeBadgeVisibility, Mode=OneWay}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <controls:StatusBadge
+                    Grid.Column="0"
+                    VerticalAlignment="Top"
+                    Text="{x:Bind PrivilegeText, Mode=OneWay}"
+                    Variant="{x:Bind PrivilegeVariant, Mode=OneWay}"
+                    AccessiblePrefix="Session privilege" />
+                <TextBlock
+                    Grid.Column="1"
+                    Text="{x:Bind PrivilegeNote, Mode=OneWay}"
+                    Style="{StaticResource PcCaptionTextStyle}"
+                    TextWrapping="Wrap"
+                    VerticalAlignment="Center" />
+            </Grid>
+        </StackPanel>
+
+        <ContentPresenter
+            x:Name="ActionHost"
+            Grid.Column="1"
+            Grid.Row="0"
+            Content="{x:Bind ActionContent, Mode=OneWay}"
+            VerticalAlignment="Top"
+            HorizontalAlignment="Right" />
+    </Grid>
+</UserControl>
